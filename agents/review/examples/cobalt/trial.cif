@@ -1,0 +1,56 @@
+data_ariadne_xtal
+_cell_length_a 10.6901
+_cell_length_b 15.669
+_cell_length_c 9.6094
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_space_group_name_H-M_alt 'P n a 21'
+_diffrn_radiation_wavelength 0.71073
+_audit_creation_method 'Ariadne-Xtal native structural export'
+
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 x,y,z
+2 -x,-y,z+1/2
+3 -x+1/2,y+1/2,z+1/2
+4 x+1/2,-y+1/2,z
+
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+_atom_site_U_iso_or_equiv
+_atom_site_adp_type
+_ariadne_atom_site_refine_xyz
+_ariadne_atom_site_refine_u
+_ariadne_atom_site_refine_occupancy
+_ariadne_atom_site_f_prime
+_ariadne_atom_site_f_double_prime
+Co1 Co 0.3833 0.74133 0.58224 1 0.0243641 Uiso 1 1 0 0 0
+K2 K 0.75145 0.91262 0.08527 1 0.0318456 Uiso 1 1 0 0 0
+S3 S 0.47553 0.56165 0.71615 1 0.0251212 Uiso 1 1 0 0 0
+S4 S 0.47335 0.89455 0.78772 1 0.0270996 Uiso 1 1 0 0 0
+S5 S 0.48631 0.77526 0.2738 1 0.0279448 Uiso 1 1 0 0 0
+O6 O 0.58684 0.50976 0.73569 1 0.0350215 Uiso 1 1 0 0 0
+O7 O 0.50763 0.64832 0.66894 1 0.0309206 Uiso 1 1 0 0 0
+O8 O 0.51511 0.74417 0.41497 1 0.035613 Uiso 1 1 0 0 0
+O9 O 0.39248 0.56323 0.8375 1 0.0326871 Uiso 1 1 0 0 0
+O10 O 0.50576 0.83288 0.67764 1 0.0321151 Uiso 1 1 0 0 0
+N11 N 0.58541 0.92368 0.8608 1 0.0275304 Uiso 1 1 0 0 0
+O12 O 0.60079 0.79435 0.19736 1 0.0449584 Uiso 1 1 0 0 0
+O13 O 0.3948 0.96189 0.73685 1 0.0371855 Uiso 1 1 0 0 0
+O14 O 0.40251 0.71878 0.19932 1 0.0391747 Uiso 1 1 0 0 0
+N15 N 0.27007 0.84267 0.4997 1 0.0357818 Uiso 1 1 0 0 0
+N16 N 0.26387 0.73678 0.76546 1 0.0336407 Uiso 1 1 0 0 0
+O17 O 0.28142 0.64165 0.48098 1 0.0556533 Uiso 1 1 0 0 0
+C18 C 0.25677 0.808 0.86872 1 0.0332225 Uiso 1 1 0 0 0
+C19 C 0.26393 0.55549 0.54675 1 0.0337978 Uiso 1 1 0 0 0
+C20 C 0.38982 0.51338 0.57905 1 0.0384029 Uiso 1 1 0 0 0
+C21 C 0.28196 0.86824 0.34977 1 0.0390404 Uiso 1 1 0 0 0
+C22 C 0.38808 0.83657 0.91473 1 0.0389263 Uiso 1 1 0 0 0
+C23 C 0.41305 0.87646 0.2991 1 0.0403413 Uiso 1 1 0 0 0

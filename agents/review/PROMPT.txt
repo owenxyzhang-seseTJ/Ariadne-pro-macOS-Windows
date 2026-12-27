@@ -1,0 +1,13 @@
+请直接用 Ariadne Pro 和 AriadneXL 处理我附上的单晶衍射数据。你负责决定搜索策略和非氢元素指认，AriadneXL 负责求解、精修和验证。请执行工具并交付文件，用简体中文汇报。
+
+从随附安装包或当前工作区定位可执行文件 ariadne-pro，记为 AP。把 AP 所在目录记为 ROOT。命令行用 "$AP" 保留带空格的路径。优先使用 ariadne-pro 这组 MCP 工具，先调用 agent_capabilities 核对 build 为 0.8.0-resolution、引擎为 AriadneXL，并确认包含 resolve.prepare、resolve.fit 和 resolve.select。MCP 不可用时执行 "$AP" doctor 和 "$AP" agent capabilities，使用同一套本地命令行接口。
+
+1. 保留原件，在当前工作区创建新结果目录 OUT。清点匹配的反射、晶胞、波长、空间群、晶胞组成和初模。优先读取本次指定的样品。若我没有提供样品，直接用 ROOT/examples/cobalt/request.json 做真实调用演示，按该文件所在目录将 inputs 转成绝对路径。自己判断元素时只读模型与工作数据，跳过 recorded.json、reserved.json 和已发表的答案。无需检索文献。
+
+2. 已校正的 HKLF 4 或含实测 F² 和标准不确定度的结构因子表用 mode 为 resolve、settings.solver 为 native 的请求。inputs.hkl 指向实测文件，settings.reflection_format 按实际格式填 hklf4、cif-f2 或 json。已有同一基底的 CIF 或 RES 时放到 inputs.structure。从头求解时提供 settings.cell、settings.spacegroup 和整晶胞逐原子 settings.elements。原始帧先检查 DIALS 还原条件，按随包技能处理。保留弱和负强度，结合实验几何判断孪晶和重叠。仅有坐标时先给出几何诊断并指明缺失的实测输入。
+
+3. 用 agent_init(request, session) 建立新会话，agent_submit(session, request_key) 提交一次。将回执的 id 作为 run_id 交给 agent_run_status，等到结束。用 agent_status 和 agent_result 读取 evidence、screen、select 与 final-audit。用 json_pointer="/preferred" 读取候选详情。断线时先查同一会话。CLI 等价命令为 "$AP" agent init "$REQUEST" "$SESSION"、"$AP" agent run "$SESSION" 和 "$AP" agent result "$SESSION" select。新会话路径须事先不存在。
+
+4. 读取 select 的判定。没有可区分的优先候选时，保留竞争模型与具体原因。存在优先候选时，先执行 "$AP" route "$SESSION"，根据返回的拟合诊断给出 KEEP 或 RETRY 及依据。RETRY 需要新坐标假设并保留对照，记录实际执行的搜索。化学复核用 "$AP" review "$SESSION"。按输出中的位点顺序、周期接触、配位、价态和重数提出改标或保留，严格按返回的格式将一条 JSON 数组写入 "$OUT/proposal.json"。保持组成，固定重原子，常规模式用等重数互斥交换，重合双畴按要求给完整标签向量。只在化学证据充分时提议改动。
+
+5. 执行 "$AP" apply "$SESSION" "$OUT/proposal.json" "$OUT/chemistry"。读取 decision.json 和 model.cif，依据工作集 ΔL₂ ≤ 0.003 且触界位点数不增加的检验决定采纳或回退。区分原始候选的 final-audit 与改标后的工作集指标。用 agent_export 导出会话到会话目录外的新 ZIP，另保留 chemistry 文件夹。交付原生候选 CIF、最终候选 CIF、逐位修改与依据、实际运行编号、反射划分、拟合指标和输出路径。对失败或无法判别的分支如实记录。

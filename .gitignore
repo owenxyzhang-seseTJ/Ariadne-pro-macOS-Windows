@@ -7,3 +7,4 @@ windows/overlay/
 windows/python312/
 windows/dials-env/
 windows/dials-overlay/
+/dist/agents/

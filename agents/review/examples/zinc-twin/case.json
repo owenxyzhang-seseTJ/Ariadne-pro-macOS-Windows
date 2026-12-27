@@ -1,0 +1,23 @@
+{
+  "model": "trial.cif",
+  "work": "observations.json",
+  "reserved": "reserved.json",
+  "twin_law": [
+    [
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      -1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "fraction": 0.3782712464794986
+}

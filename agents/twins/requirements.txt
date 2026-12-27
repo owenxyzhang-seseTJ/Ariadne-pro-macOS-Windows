@@ -1,0 +1,5 @@
+numpy==2.5.4
+scipy==1.18.1
+gemmi==0.7.5
+networkx==3.7
+threadpoolctl==3.7.0

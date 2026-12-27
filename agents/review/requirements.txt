@@ -1,0 +1,9 @@
+# macOS arm64 CPython 3.12. Direct versions measured in the active MCP environment.
+numpy==2.5.4
+scipy==1.18.1
+gemmi==0.7.5
+threadpoolctl==3.7.0
+mcp==1.30.0
+matplotlib==3.11.2
+plotly==7.1.0
+scikit-image==0.26.0

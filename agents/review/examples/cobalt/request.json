@@ -1,0 +1,24 @@
+{
+  "mode": "resolve",
+  "inputs": {
+    "hkl": "observations.json",
+    "structure": "trial.cif"
+  },
+  "settings": {
+    "solver": "native",
+    "reflection_format": "json",
+    "spacegroup_candidates": [
+      "P n a 21"
+    ],
+    "short_evaluations": 8,
+    "full_evaluations": 70,
+    "shortlist": 3,
+    "finalists": 2,
+    "inspect_rejections": 0
+  },
+  "scheduler": {
+    "max_workers": 2,
+    "cpu_threads": 2,
+    "memory_mb": 2048
+  }
+}

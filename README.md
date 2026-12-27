@@ -11,6 +11,17 @@ Ariadne pro 0.8.0 的 macOS 与 Windows 并行版本，共用同一份源码，�
 
 功能：结构因子与解析导数、结构精修、约束与孪晶、像素似然、P1 解相位、图形数值处理与离线导出。
 
+## 孪晶求解与 Agent 工具包
+
+macOS 和 Windows 共享新的 P1 两畴搜索模块。给定晶胞、组成和孪晶律后，程序用 Patterson 法组装候选结构，比较轻元素指认，联合精修结构与晶畴比例。运行 `python -m ariadne_xtal.twin_search --help` 查看参数。
+
+Apple Silicon 用户可从仓库根目录运行 `python3 tools/build_agent_kits.py`，生成两套 macOS 工具包。
+
+- **单次化学复核**由宿主模型提出元素调换方案，AriadneXL 重新拟合并检验提案。附两组公开样例及离线复算记录。
+- **Kimi Code 自主解析**由模型多轮调用本地 MCP 工具，依据每轮结果选择下一步，支持 HKLF 4 和 HKLF 5。孪晶工具包版本为 2.2。
+
+[构建、离线验证和 Kimi Code 配置](agents/README.md) · [单次复核](agents/review/README.md) · [自主解析与独立复核](agents/twins/README.md)
+
 ## 安装
 
 macOS（Apple Silicon，CPython 3.12，已有 DIALS/cctbx 环境）：

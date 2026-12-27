@@ -1,0 +1,37 @@
+#!/bin/sh
+# Ariadne Pro 0.8.0-resolution. Use the bundled tree even if another Ariadne is installed.
+set -e
+ROOT=$(CDPATH= cd -P "$(dirname "$0")" && pwd)
+GP="$HOME/CrystallographyPrograms"
+if [ -n "$ARIADNE_PRO_PYTHON" ]; then
+  PY="$ARIADNE_PRO_PYTHON"
+elif [ -f "$ROOT/python.path" ]; then
+  PY=$(cat "$ROOT/python.path")
+elif [ -x "$ROOT/.venv/bin/python" ]; then
+  PY="$ROOT/.venv/bin/python"
+elif [ -x "$GP/ariadne-pro/venv/bin/python" ]; then
+  PY="$GP/ariadne-pro/venv/bin/python"
+else
+  PY=$(command -v python3.12 || true)
+fi
+if [ -z "$PY" ] || [ ! -x "$PY" ]; then
+  echo "请用 arm64 CPython 3.12 运行 install.command，或设置 ARIADNE_PRO_PYTHON 为解释器的绝对路径。" >&2
+  exit 2
+fi
+export ARIADNE_PRO_PYTHON="$PY" ARIADNE_PLUGIN_ROOT="$ROOT/macos/source"
+if [ "$PY" = "$GP/ariadne-pro/venv/bin/python" ]; then
+  export PATH="$GP:$GP/scxrd-open/bin:/opt/homebrew/bin:$PATH"
+  if [ -d "$GP/scxrd-open/share/cctbx" ]; then export LIBTBX_BUILD="$GP/scxrd-open/share/cctbx"; fi
+fi
+export PYTHONNOUSERSITE=1 PYTHONSAFEPATH=1 PYTHONDONTWRITEBYTECODE=1
+unset PYTHONPATH
+ENV="$ROOT/macos/ariadne-pro-env"
+case "$1" in
+  agent) shift; exec /bin/sh "$ENV" -m ariadne.agent.cli "$@" ;;
+  mcp) shift; exec /bin/sh "$ENV" -m ariadne.server "$@" ;;
+  xl) shift; exec /bin/sh "$ENV" -m ariadne_xtal "$@" ;;
+  doctor|config|demo) exec /bin/sh "$ENV" "$ROOT/lib/entry.py" "$@" ;;
+  review|apply|route) exec /bin/sh "$ENV" "$ROOT/lib/review.py" "$@" ;;
+  *) echo 'ariadne-pro  doctor | config | mcp | agent <命令> | xl <命令> | demo 新目录 | route 会话或案例 | review 会话或案例 | apply 会话或案例 提案.json 新目录'
+     if [ -n "$1" ] && [ "$1" != "--help" ]; then exit 2; fi ;;
+esac

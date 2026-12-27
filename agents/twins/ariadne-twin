@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -P "$(dirname "$0")" && pwd)
+if [ -n "${ARIADNE_PRO_PYTHON:-}" ];then PY=$ARIADNE_PRO_PYTHON
+elif [ -x "$ROOT/.venv/bin/python" ];then PY=$ROOT/.venv/bin/python
+elif [ -r "$ROOT/python.path" ];then PY=$(cat "$ROOT/python.path")
+elif [ -x "$HOME/CrystallographyPrograms/ariadne-pro/venv/bin/python" ];then PY=$HOME/CrystallographyPrograms/ariadne-pro/venv/bin/python
+else PY=$(command -v python3.12 || true); fi
+if [ -z "$PY" ] || [ ! -x "$PY" ];then echo 'Run install.command with an arm64 Python 3.12 first.' >&2;exit 2;fi
+if [ -z "${KIMI_BINARY:-}" ];then
+ if [ -x "$ROOT/client/node_modules/.bin/kimi" ]; then KIMI_BINARY="$ROOT/client/node_modules/.bin/kimi"
+ elif [ -r "$ROOT/kimi.path" ];then KIMI_BINARY=$(cat "$ROOT/kimi.path")
+ else KIMI_BINARY=$(command -v kimi || true);fi
+fi
+export KIMI_BINARY ARIADNE_KIT="$ROOT" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 OMP_WAIT_POLICY=PASSIVE OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ARIADNE_CPU_THREADS=1
+export PYTHONPATH="$ROOT/native"
+exec "$PY" "$ROOT/cli.py" "$@"
