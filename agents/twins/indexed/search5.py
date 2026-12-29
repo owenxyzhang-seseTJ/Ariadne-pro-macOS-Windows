@@ -8,8 +8,7 @@ from dual import Dual
 from sparse import Sparse
 from freephase import Free
 from flip import Flip
-from orbit import select_work
-import traceback,resource,sys,time,contextlib,shutil
+import traceback,sys,time,contextlib
 NAMES='AIDPJF'
 class Observe(Joint):
  def __init__(self,k,work,a,over=1.15):

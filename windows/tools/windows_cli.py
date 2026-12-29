@@ -22,8 +22,13 @@ def main():
             site.addsitedir(str(overlay))
         from ariadne.server import main as serve_mcp
         return serve_mcp(sys.argv[2:])
+    from ariadne_xtal.cli import RESEARCH_COMMANDS, main as native_main
+    if len(sys.argv) > 1 and sys.argv[1] in RESEARCH_COMMANDS:
+        return native_main(sys.argv[1:])
     parser = argparse.ArgumentParser(prog="ariadne-pro-win", description="Ariadne pro Windows 0.8.0 原生计算版")
     commands = parser.add_subparsers(dest="command")
+    for name, help_text in RESEARCH_COMMANDS.items():
+        commands.add_parser(name, help=help_text)
     commands.add_parser("capabilities", help="显示数值内核与 Windows 支持边界")
     refine_parser = commands.add_parser("refine", help="从结构和反射文件执行原生 F² 精修")
     refine_parser.add_argument("structure", type=Path)

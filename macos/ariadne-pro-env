@@ -17,6 +17,9 @@ Ariadne pro macOS 0.8.0（arm64）
 用法：
   ./ariadne-pro-env -m ariadne_xtal capabilities
   ./ariadne-pro-env -m ariadne_xtal refine --help
+  ./ariadne-pro-env -m ariadne_xtal twin-search --help
+  ./ariadne-pro-env -m ariadne_xtal guest --help
+  ./ariadne-pro-env -m ariadne_xtal quantum --help
   ./ariadne-pro-env your_script.py
 
 指定解释器：ARIADNE_PRO_PYTHON=/path/to/python3.12 ./ariadne-pro-env ...

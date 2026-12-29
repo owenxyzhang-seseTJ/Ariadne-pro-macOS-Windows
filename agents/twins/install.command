@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 ROOT=$(CDPATH= cd -P "$(dirname "$0")" && pwd)
-PREFIX="${1:-$HOME/CrystallographyPrograms/ariadne-pro-twins-2.2}"
+PREFIX="${1:-$HOME/CrystallographyPrograms/ariadne-pro-twins-2.3.1}"
 if [ -e "$PREFIX" ]; then echo "已有目录 $PREFIX，原文件保留。可换用新目录或直接运行其中的 ariadne-twin。" >&2;exit 1;fi
 PY=${ARIADNE_PRO_PYTHON:-"$HOME/CrystallographyPrograms/ariadne-pro/venv/bin/python"}
 if [ ! -x "$PY" ];then PY=$(command -v python3.12 || true);fi
@@ -11,7 +11,7 @@ if sys.platform!="darwin" or platform.machine()!="arm64" or sys.version_info[:2]
 umask 077
 mkdir -p "$(dirname "$PREFIX")"
 mkdir "$PREFIX"
-for ITEM in ariadne-twin cli.py hkl5.py install.command code indexed native example docs client requirements.txt README.md PROMPT.txt LICENSE LICENSE-MIT NOTICE.md LICENSING.md licenses;do cp -R "$ROOT/$ITEM" "$PREFIX/";done
+for ITEM in ariadne-twin cli.py hkl5.py demo.py install.command code indexed common shared guest native example docs client requirements.txt README.md PROMPT.txt LICENSE LICENSE-MIT NOTICE.md LICENSING.md licenses;do cp -R "$ROOT/$ITEM" "$PREFIX/";done
 chmod +x "$PREFIX/ariadne-twin"
 if "$PY" -c 'import numpy,scipy,networkx,gemmi,threadpoolctl' 2>/dev/null;then printf '%s\n' "$PY" >"$PREFIX/python.path"
 else "$PY" -m venv "$PREFIX/.venv";"$PREFIX/.venv/bin/python" -m pip install --only-binary=:all: -r "$PREFIX/requirements.txt";fi

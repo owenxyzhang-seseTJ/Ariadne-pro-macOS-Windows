@@ -10,10 +10,27 @@ from .agent import AgentWorkspace, json_safe, serve_jsonl
 from .capabilities import capabilities
 
 
+RESEARCH_COMMANDS = {
+    "neighbours": "Rank masked C/N/O/F sites with cross-series 5-NN",
+    "weak": "Compare full and thresholded work sets on a common holdout",
+    "guest": "Fit both N2O orientations in a single or two-domain host",
+    "quantum": "Compute molecular scattering, electrostatics and paired energies",
+    "twin-search": "Reconstruct a P1 twin from paired intensities",
+}
+
+
 def main(argv=None):
+    from importlib import import_module
+
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in RESEARCH_COMMANDS:
+        module = import_module("." + argv[0].replace("-", "_"), __package__)
+        return module.main(argv[1:])
     parser = argparse.ArgumentParser(prog="ariadne-xtal", description="Auditable crystallographic native and explicit legacy tools")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
+    for name, help_text in RESEARCH_COMMANDS.items():
+        sub.add_parser(name, help=help_text)
     sub.add_parser("capabilities", help="Print implemented capabilities and explicit boundaries")
     counts = sub.add_parser("count-refine", help="Experimental refinement against calibrated Poisson pixel groups")
     counts.add_argument("structure", type=Path)

@@ -10,6 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 NUMERICS = [
+    "native/tests/test_research.py",
     "native/tests/test_core.py", "native/tests/test_kernels_v08.py", "native/tests/test_joint_v08.py",
     "native/tests/test_refinement.py", "native/tests/test_refinement_v08.py",
     "native/tests/test_phasing_v08.py", "tests/test_calibrated_pixel_inputs.py",

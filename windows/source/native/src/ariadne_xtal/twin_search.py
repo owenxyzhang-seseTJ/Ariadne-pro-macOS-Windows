@@ -10,7 +10,7 @@ from .scattering import calculated_intensities,validate_twin_laws
 from .twin_assignment import solve_twin_p1
 
 
-def main():
+def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('reflections',type=Path)
     p.add_argument('--cell',nargs=6,type=float,required=True)
@@ -19,7 +19,7 @@ def main():
     p.add_argument('--seed',type=int,default=1729)
     p.add_argument('--out',type=Path,required=True,help='New directory')
     p.add_argument('--wavelength',type=float,required=True)
-    args=p.parse_args()
+    args=p.parse_args(argv)
     cell=Cell(*args.cell)
     law=np.asarray(args.law).reshape(3,3)
     validate_twin_laws([law],[.5,.5],cell)

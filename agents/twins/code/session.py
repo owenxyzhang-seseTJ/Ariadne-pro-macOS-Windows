@@ -28,7 +28,10 @@ class Session:
   self.cands=self.data['candidates']
   self.obs=read(self.path/'screen.json') if (self.path/'screen.json').exists() else None
   self.io=self.path/'exports';self.io.mkdir(exist_ok=True)
- def save(self):dump(self.state,self.data)
+ def save(self):
+  tmp=self.state.with_suffix('.part')
+  dump(tmp,self.data)
+  tmp.replace(self.state)
  def timer(self):return dict(search=6-len(self.data['search']),tests=4-len(self.data['tests']),profile=1-len(self.data['profiles']))
  def activate(self,l):
   if l not in [u['id'] for u in self.obs['candidates']]:raise ValueError('Choose an available law.')

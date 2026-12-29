@@ -13,6 +13,7 @@ authors = [{name = "Ariadne-Xtal contributors"}]
 dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2", "gemmi>=0.7.0,<0.8", "matplotlib>=3.7,<4", "plotly>=5.20,<8", "scikit-image>=0.22,<1"]
 
 [project.optional-dependencies]
+quantum = ["pyscf>=2.6,<3"]
 dev = ["pytest>=8", "build>=1", "ruff>=0.9", "threadpoolctl>=3,<4"]
 mcp = ["mcp>=1.8,<3"]
 
